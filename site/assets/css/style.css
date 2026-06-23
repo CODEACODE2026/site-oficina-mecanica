@@ -174,6 +174,7 @@ h3 {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 10px;
     min-height: 44px;
     border: 0;
     border-radius: 8px;
@@ -190,6 +191,42 @@ h3 {
 
 .button--primary:hover {
     background: var(--color-accent-dark);
+}
+
+.button--whatsapp {
+    min-height: 52px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #1f9d55 0%, #157347 100%);
+    box-shadow: 0 12px 24px rgba(31, 122, 74, 0.28);
+    padding: 12px 20px;
+}
+
+.button--whatsapp:hover,
+.button--whatsapp:focus-visible {
+    background: linear-gradient(135deg, #24b765 0%, #10633c 100%);
+    box-shadow: 0 14px 28px rgba(31, 122, 74, 0.34);
+}
+
+.button--whatsapp:focus-visible {
+    outline: 3px solid rgba(234, 123, 35, 0.42);
+    outline-offset: 3px;
+}
+
+.button__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 26px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.button__icon svg {
+    width: 19px;
+    height: 19px;
+    fill: currentColor;
 }
 
 .button--secondary {
@@ -419,6 +456,10 @@ h3 {
     .cards,
     .panel-grid {
         grid-template-columns: 1fr;
+    }
+
+    .button--whatsapp {
+        width: 100%;
     }
 
     .site-footer__inner {

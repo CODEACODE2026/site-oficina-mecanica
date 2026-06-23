@@ -47,7 +47,9 @@ $highlights = [
 $pageTitle = $site['name'] . ' - Servicos automotivos e contato via WhatsApp';
 include __DIR__ . '/includes/header.php';
 
-$whatsappLink = 'https://wa.me/' . rawurlencode($site['whatsapp']) . '?text=' . rawurlencode('Ola, gostaria de falar com a oficina mecanica.');
+$whatsappDigits = preg_replace('/\D+/', '', $site['whatsapp']);
+$whatsappMessage = 'Ola, gostaria de solicitar um orcamento para meu veiculo.';
+$whatsappLink = 'https://wa.me/' . $whatsappDigits . '?text=' . rawurlencode($whatsappMessage);
 $phoneDigits = preg_replace('/\D+/', '', $site['phone']);
 ?>
 
@@ -62,8 +64,14 @@ $phoneDigits = preg_replace('/\D+/', '', $site['phone']);
                     de manutencao, revisao e diagnostico automotivo com foco em clareza, agilidade e boa orientacao.
                 </p>
                 <div class="hero__actions">
-                    <a class="button button--primary" href="<?php echo htmlspecialchars($whatsappLink); ?>" target="_blank" rel="noopener">
-                        Chamar no WhatsApp
+                    <a class="button button--whatsapp" href="<?php echo htmlspecialchars($whatsappLink); ?>" target="_blank" rel="noopener" aria-label="Chamar a oficina pelo WhatsApp">
+                        <span class="button__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false">
+                                <path d="M5 19.1l1.2-3.1A7.7 7.7 0 0 1 4.9 12a7.1 7.1 0 1 1 3.1 5.9L5 19.1z" />
+                                <path d="M9.1 8.5c.2-.4.4-.4.6-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2.1.4 0 .6l-.4.5c-.1.1-.2.3 0 .5.5.9 1.3 1.7 2.3 2.2.2.1.3.1.5-.1l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.3.4.5 0 .4-.2 1.1-.6 1.5-.5.5-1.3.7-2.2.4-2.6-.8-4.7-2.8-5.6-5.3-.3-.8 0-1.6.5-2.4z" />
+                            </svg>
+                        </span>
+                        <span>Pedir orcamento no WhatsApp</span>
                     </a>
                     <a class="button button--secondary" href="#servicos">Ver servicos</a>
                 </div>
@@ -152,8 +160,14 @@ $phoneDigits = preg_replace('/\D+/', '', $site['phone']);
                     Atualize este espaco com a descricao real da regiao, estacionamento, facil acesso ou ponto de referencia.
                 </p>
                 <div class="cta">
-                    <a class="button button--primary" href="<?php echo htmlspecialchars($whatsappLink); ?>" target="_blank" rel="noopener">
-                        Falar com a oficina
+                    <a class="button button--whatsapp" href="<?php echo htmlspecialchars($whatsappLink); ?>" target="_blank" rel="noopener" aria-label="Falar com a oficina pelo WhatsApp">
+                        <span class="button__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false">
+                                <path d="M5 19.1l1.2-3.1A7.7 7.7 0 0 1 4.9 12a7.1 7.1 0 1 1 3.1 5.9L5 19.1z" />
+                                <path d="M9.1 8.5c.2-.4.4-.4.6-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2.1.4 0 .6l-.4.5c-.1.1-.2.3 0 .5.5.9 1.3 1.7 2.3 2.2.2.1.3.1.5-.1l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.3.4.5 0 .4-.2 1.1-.6 1.5-.5.5-1.3.7-2.2.4-2.6-.8-4.7-2.8-5.6-5.3-.3-.8 0-1.6.5-2.4z" />
+                            </svg>
+                        </span>
+                        <span>Falar pelo WhatsApp</span>
                     </a>
                     <a class="button button--secondary" href="<?php echo htmlspecialchars($site['mapUrl']); ?>" target="_blank" rel="noopener">
                         Ver mapa
@@ -184,8 +198,14 @@ $phoneDigits = preg_replace('/\D+/', '', $site['phone']);
                     Ajuste os dados acima conforme o horario real da oficina e mantenha o site sempre coerente com o atendimento.
                 </p>
                 <div class="cta">
-                    <a class="button button--primary" href="<?php echo htmlspecialchars($whatsappLink); ?>" target="_blank" rel="noopener">
-                        Pedir orcamento
+                    <a class="button button--whatsapp" href="<?php echo htmlspecialchars($whatsappLink); ?>" target="_blank" rel="noopener" aria-label="Pedir orcamento pelo WhatsApp">
+                        <span class="button__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false">
+                                <path d="M5 19.1l1.2-3.1A7.7 7.7 0 0 1 4.9 12a7.1 7.1 0 1 1 3.1 5.9L5 19.1z" />
+                                <path d="M9.1 8.5c.2-.4.4-.4.6-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2.1.4 0 .6l-.4.5c-.1.1-.2.3 0 .5.5.9 1.3 1.7 2.3 2.2.2.1.3.1.5-.1l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.2.1.4.3.4.5 0 .4-.2 1.1-.6 1.5-.5.5-1.3.7-2.2.4-2.6-.8-4.7-2.8-5.6-5.3-.3-.8 0-1.6.5-2.4z" />
+                            </svg>
+                        </span>
+                        <span>Pedir orcamento pelo WhatsApp</span>
                     </a>
                 </div>
             </div>
